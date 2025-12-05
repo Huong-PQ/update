@@ -14,6 +14,6 @@ router.get('/customer/:customerId', orderController.getOrdersByCustomer);
 router.get('/:id', orderController.getOrderById);
 router.post('/', validateOrderCreate, orderController.createOrder);
 router.patch('/:id/status', validateOrderStatusUpdate, orderController.updateOrderStatus);
-router.delete('/:id/cancel', roleMiddleware(['manager']), orderController.cancelOrder); // ✅ ĐÃ SỬA THỨ TỰ
+router.delete('/:id/cancel', roleMiddleware(['manager']), orderController.cancelOrder); 
 
 module.exports = router;

@@ -1,5 +1,6 @@
 // Report.tsx
 import React, { useState, useEffect } from 'react';
+import { FaBox, FaExclamationTriangle, FaTimesCircle, FaCheckCircle } from 'react-icons/fa';
 import './Reports.css';
 
 // Types - Dựa trên backend inventoryController
@@ -178,6 +179,54 @@ class ReportService {
 
 const reportService = new ReportService();
 
+// Component hiển thị trạng thái với icon
+const StatusIndicator: React.FC<{ status: 'out_of_stock' | 'low' | 'normal' | 'high' }> = ({ status }) => {
+  const getStatusConfig = () => {
+    switch (status) {
+      case 'out_of_stock':
+        return {
+          icon: FaTimesCircle,
+          text: 'Hết hàng',
+          className: 'status-out-of-stock'
+        };
+      case 'low':
+        return {
+          icon: FaExclamationTriangle,
+          text: 'Sắp hết',
+          className: 'status-low'
+        };
+      case 'normal':
+        return {
+          icon: FaCheckCircle,
+          text: 'Còn hàng',
+          className: 'status-normal'
+        };
+      case 'high':
+        return {
+          icon: FaBox,
+          text: 'Dư hàng',
+          className: 'status-high'
+        };
+      default:
+        return {
+          icon: FaCheckCircle,
+          text: 'Còn hàng',
+          className: 'status-normal'
+        };
+    }
+  };
+
+  const config = getStatusConfig();
+  const IconComponent = config.icon;
+
+  return (
+    <div className={`status-indicator ${config.className}`}>
+      <IconComponent className="status-icon" />
+      <span>{config.text}</span>
+    </div>
+  );
+};
+
 // Main Report Component
 const Report: React.FC = () => {
   const [inventoryData, setInventoryData] = useState<InventoryReport | null>(null);
@@ -321,7 +370,7 @@ const Report: React.FC = () => {
         </div>
       )}
 
-      {/* Inventory Table  */}
+      {/* Inventory Table */}
       <div className="inventory-section">
         <div className="section-header">
           <h2>Danh sách sản phẩm tồn kho</h2>
@@ -339,6 +388,7 @@ const Report: React.FC = () => {
                 <th>Tên sản phẩm</th>
                 <th>Giá bán</th>
                 <th>Tồn kho</th>
+                <th>Trạng thái</th>
               </tr>
             </thead>
             <tbody>
@@ -348,6 +398,9 @@ const Report: React.FC = () => {
                   <td>{product.product_name}</td>
                   <td>{formatCurrency(product.price)}</td>
                   <td>{formatNumber(product.stock_quantity)}</td>
+                  <td>
+                    <StatusIndicator status={product.stock_status} />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -359,7 +412,7 @@ const Report: React.FC = () => {
         )}
       </div>
 
-      {/* Inventory Value Summary  */}
+      {/* Inventory Value Summary */}
       {inventoryData?.summary && (
         <div className="inventory-value-section">
           <h3>Tổng giá trị tồn kho</h3>
@@ -392,8 +445,6 @@ const Report: React.FC = () => {
           {inventoryData?.summary ? formatNumber(inventoryData.summary.out_of_stock_count) : '0'}
         </div>
       </div>
-
-    
     </div>
   );
 };

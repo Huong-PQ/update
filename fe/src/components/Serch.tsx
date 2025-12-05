@@ -1,6 +1,7 @@
 // components/Search.tsx
 import React, { useState, useEffect } from 'react';
 import './Serch.css';
+import { FaSearch, FaUser, FaHeart } from 'react-icons/fa';
 
 // Types
 interface Product {
@@ -250,7 +251,7 @@ const Search: React.FC = () => {
     <div className="search-page">
       {/* Header */}
       <div className="search-header">
-        <h1>🔍 Tìm kiếm</h1>
+        <h1><FaSearch /> Tìm kiếm</h1>
         <p className="search-subtitle">Tìm kiếm sản phẩm và đơn hàng</p>
       </div>
 
@@ -307,7 +308,7 @@ const Search: React.FC = () => {
                       Đang tìm...
                     </>
                   ) : (
-                    '🔍 Tìm kiếm'
+                    <> <FaSearch /> </>
                   )}
                 </button>
                 {hasSearched && (
@@ -477,7 +478,7 @@ const Search: React.FC = () => {
       {!hasSearched && (
         <div className="initial-state">
           <div className="initial-card">
-            <div className="initial-icon">🔍</div>
+            <div className="initial-icon"><FaSearch /></div>
             <h3>Bắt đầu tìm kiếm</h3>
             <p>Nhập từ khóa và nhấn "Tìm kiếm" để tìm kiếm sản phẩm và đơn hàng</p>
             <div className="search-tips">

@@ -10,7 +10,7 @@ import HistoryManager from './components/History';
 import Dashboard from './components/Home';
 import Login from './components/Login';
 import Layout from './Layout/Layout';
-
+import Manager from './components/Manager';
 
 export type UserRole = 'manager' | 'staff';
 
@@ -95,6 +95,7 @@ function App() {
             <>
               <Route path="/stockIn" element={<StockInManagement />} />
               <Route path="/reports" element={<ReportManagement />} />
+              <Route path="/manager" element={<Manager />} />
             </>
           )}
 

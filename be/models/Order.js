@@ -31,11 +31,21 @@ class Order {
       const params = [];
 
       if (search && search.trim() !== '') {
-        query += ' AND (order_id = ? OR note LIKE ? OR c.phone LIKE ?)';
-        const searchId = parseInt(search) || 0;
-        params.push(searchId, `%${search}%`, `%${search}%`, `%${search}%`);
-      }
+    const term = search.trim();
+    const num = parseInt(term, 10);
 
+    // Nếu là số → tìm chính xác theo order_id
+    if (!isNaN(num) && num > 0) {
+        query += ' AND o.order_id = ?';
+        params.push(num);
+    }
+    // Nếu là chữ → tìm theo tên khách, điện thoại, ghi chú
+    else {
+        const like = `%${term}%`;
+        query += ' AND (c.name LIKE ? OR c.phone LIKE ? OR o.note LIKE ?)';
+        params.push(like, like, like);
+    }
+}
       if (status) {
         query += ' AND order_status = ?';
         params.push(status);

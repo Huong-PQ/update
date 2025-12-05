@@ -34,6 +34,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, user }) => {
   // Menu items, role 'staff' ko hiện StockIn và Reports
   const menuItems = [
     { name: 'Trang Chủ', path: '/home', icon: <FaBox />, roles: ['manager'] },
+    { name: 'Quản lý người dùng', path: '/manager', icon: <FaUserCircle />, roles: ['manager'] },
     { name: 'Quản lý sản phẩm', path: '/products', icon: <FaBox />, roles: ['manager', 'staff'] },
     { name: 'Quản lý khách hàng', path: '/customers', icon: <FaUsers />, roles: ['manager', 'staff'] },
     { name: 'Quản lý đơn hàng', path: '/orders', icon: <FaShoppingCart />, roles: ['manager', 'staff'] },
